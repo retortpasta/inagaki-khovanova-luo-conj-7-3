@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite this unrefereed research note using the metadata below."
+title: "Proof of Inagaki-Khovanova-Luo Conjecture 7.3 on Chip-Firing Triangles"
+type: software
+authors:
+  - family-names: Saito
+    given-names: Yusuke
+date-released: 2026-12-09
+repository-code: "https://github.com/retortpasta/inagaki-khovanova-luo-conj-7-3"
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Saito
+      given-names: Yusuke
+  title: "Proof of Inagaki-Khovanova-Luo Conjecture 7.3 on Chip-Firing Triangles"
+  year: 2026
+  month: 12
+  url: "https://github.com/retortpasta/inagaki-khovanova-luo-conj-7-3/blob/main/paper/main.pdf"

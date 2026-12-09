@@ -1,0 +1,63 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs}
+\usepackage[margin=25mm,top=22mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Yusuke Saito},pdftitle={Proof of Inagaki-Khovanova-Luo Conjecture 7.3 on Chip-Firing Triangles}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title{An Unconditional Proof of Inagaki--Khovanova--Luo Conjecture 7.3}
+\author{Yusuke Saito}
+\date{December 9, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Conjecture~7.3 of Inagaki, Khovanova, and Luo (\texttt{arXiv:2601.09125v2}), establishing that for every $n \ge 1$ the bottom triangle of the chip-firing triangle $F_n$ has height $L_{\max} - 1$, where $L_{\max}$ is the maximum row length of $F_n$. Measuring each entry relative to the canonical bottom-triangle template $R_t^{(L)} = \min(2t+1, L-1)$ via $E_i(t) = v_i(t) - R_t^{(L_i)}$ and $c_i(t) = \lceil E_i(t)/2 \rceil$, we show that $c_i$ satisfies an exact piecewise recurrence and preserves a strict-then-constant invariant across all grow and shrink transitions. At the last row $i^*$ attaining $L_{\max}$, two consecutive shrink steps force $c_{i^*}(0) = c_{i^*}(1) = 0$, collapsing $E_{i^*} \equiv 0$.
+\end{abstract}
+
+\section{Introduction}
+Let $F_n$ ($n \ge 1$) be the symmetric chip-firing triangle starting at $v_0 = (2^n)$ ($L_0 = 1$) with update $\tilde{v}(j) = \lfloor v_i(j-1)/2\rfloor + \lfloor v_i(j)/2\rfloor$ trimmed of boundary zeros. Let $m_i = \lfloor(L_i-1)/2\rfloor$ and define
+\[
+R_t^{(L)} := \min(2t+1, L-1), \qquad E_i(t) := v_i(t) - R_t^{(L_i)}, \qquad c_i(t) := \left\lceil \frac{E_i(t)}{2} \right\rceil,
+\]
+with $c_i(L_i-1-t) = c_i(t)$.
+
+\section{Exact Recurrence and Strict-Then-Constant Invariant}
+\begin{lemma}[Exact Transition]
+Suppose $E_i(t) \ge 0$ for all $0 \le t \le m_i$ and $E_i(m_i)$ is even if $L_i$ is odd.
+\begin{enumerate}
+\item If $c_i(0) \ge 1$ (grow, $L_{i+1} = L_i + 1$), then $E_{i+1}(0) = c_i(0) - 1$ and $E_{i+1}(t) = c_i(t-1) + c_i(t) - 2$ for $1 \le t \le m_{i+1}$.
+\item If $c_i(0) = 0$ and $L_i \ge 3$ (shrink, $L_{i+1} = L_i - 1$), then $E_{i+1}(t) = c_i(t) + c_i(t+1)$ for $0 \le t \le m_{i+1}$.
+\end{enumerate}
+Moreover, if $L_{i+1}$ is odd then $E_{i+1}(m_{i+1})$ is even.
+\end{lemma}
+
+\begin{lemma}[Strict-Then-Constant Invariant]
+For every $n \ge 1$ and every row $i \ge 0$, $E_i \ge 0$ and there exists $p_i \in \{0,\dots,m_i\}$ such that
+\[
+c_i(0) < c_i(1) < \dots < c_i(p_i) = c_i(p_i+1) = \dots = c_i(m_i).
+\]
+\end{lemma}
+
+\begin{proof}
+At $i=0$, $L_0=1$ and $E_0(0)=2^n \ge 2$ (even). Inductively, on a grow step ($c_i(0)\ge 1$), $E_{i+1}(t)$ increases by $c_i(t)-c_i(t-2) \ge 2$ for $2 \le t \le p_i$ (and $c_{i+1}(1) > c_{i+1}(0)$ whenever $p_i \ge 1$), while becoming constant $2C-2$ for $t \ge p_i + 1$. On a shrink step ($c_i(0)=0$), $E_{i+1}(t+1)-E_{i+1}(t) = c_i(t+2)-c_i(t) \ge 2$ for $t \le p_i - 2$ and $E_{i+1}(t) = 2C$ for $t \ge p_i$.
+\end{proof}
+
+\begin{theorem}[Conjecture 7.3]
+For every $n \ge 1$, the bottom triangle of $F_n$ has height $L_{\max} - 1$.
+\end{theorem}
+
+\begin{proof}
+Let $i^*$ be the last row of $F_n$ attaining $L_{\max}$. Since row $i^*$ cannot grow, $c_{i^*}(0) = 0$. For $L_{\max}=2$, $v_{i^*}=(1,1)$ gives height $1$. For $L_{\max} \ge 3$, row $i^*+1$ has length $L_{\max}-1$ and cannot grow back to $L_{\max}$, so $E_{i^*+1}(0) = 0$. By the shrink formula, $0 = E_{i^*+1}(0) = c_{i^*}(0) + c_{i^*}(1) = c_{i^*}(1)$. By Lemma~2, $c_{i^*}(0) = c_{i^*}(1) = 0$ forces $c_{i^*} \equiv 0$, hence $E_{i^*} \equiv 0$. Successive shrink steps yield $R^{(L_{\max})}, \dots, R^{(2)}$ of total height $L_{\max} - 1$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{IKL26} R. Inagaki, T. Khovanova, and A. Luo, \emph{Chip-firing triangles}, arXiv:2601.09125v2 (2026).
+\end{thebibliography}
+
+\end{document}
